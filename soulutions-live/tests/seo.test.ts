@@ -36,3 +36,19 @@ describe("sitemap", () => {
     expect(sitemap().map((e) => e.url)).toContain("https://soulutions.live");
   });
 });
+
+describe("sitemap pages", () => {
+  it("lists all nine public pages", () => {
+    expect(sitemap().map((e) => e.url.replace("https://soulutions.live", "") || "/")).toEqual([
+      "/",
+      "/about",
+      "/services",
+      "/retreats",
+      "/books",
+      "/network",
+      "/contact",
+      "/privacy-policy",
+      "/terms-and-conditions",
+    ]);
+  });
+});
