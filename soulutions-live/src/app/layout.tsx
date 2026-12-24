@@ -17,10 +17,9 @@ const roboto = Roboto({ subsets: ["latin"], weight: ["400", "500", "700"], varia
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: { default: `Dr. David Bokovoy | ${SITE.name}`, template: `%s | ${SITE.name}` },
-  icons: { icon: "/images/emblem.webp", apple: "/images/emblem.webp" },
 };
 
-export const viewport: Viewport = { themeColor: "#0f2a1f" };
+export const viewport: Viewport = { themeColor: "#33140e" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

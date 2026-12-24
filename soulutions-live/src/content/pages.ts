@@ -1,7 +1,7 @@
 /** Inner page copy. Nothing here invents facts about Dr. Bokovoy: [[...]] marks what the client supplies. */
 import type { PageContent } from "@/components/PageTemplate";
 
-const PORTRAIT = { src: "/images/hero-podium.webp", width: 1200, height: 976, alt: "Dr. David Bokovoy speaking at a podium" };
+const PORTRAIT = { src: "/images/bokovoy-portrait.webp", width: 1024, height: 1536, alt: "Dr. David Bokovoy smiling on a mountain trail at golden hour" };
 
 export const ABOUT: PageContent = {
   kicker: "About",

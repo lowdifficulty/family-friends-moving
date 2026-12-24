@@ -38,7 +38,7 @@ export function organizationJsonLd() {
       "@id": ORG_ID,
       name: SITE.name,
       url: SITE.url,
-      logo: `${SITE.url}/images/emblem.webp`,
+      logo: `${SITE.url}/icon.svg`,
       slogan: SITE.tagline,
       founder: { "@id": PERSON_ID },
     },

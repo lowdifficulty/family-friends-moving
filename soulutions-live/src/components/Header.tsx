@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { NAV } from "@/lib/site";
+import { NAV, SITE } from "@/lib/site";
 import { ConnectButton } from "./ConnectButton";
 import { Icon } from "./Icon";
 import { Logo } from "./Logo";
@@ -12,6 +12,20 @@ export function Header() {
   const [open, setOpen] = useState(false);
   useEffect(() => setOpen(false), [path]);
   return (
+    <>
+    <div className="d2-top">
+      <div className="d2-wrap d2-top-in">
+        <span className="d2-top-tag">Spiritual guidance with Dr. David Bokovoy · every tradition, and none</span>
+        <div className="d2-top-links">
+          <ConnectButton flow="talk" className="">
+            <Icon name="chat" size={15} /> Free first conversation
+          </ConnectButton>
+          <a className="d2-top-mail" href={`mailto:${SITE.email}`}>
+            <Icon name="mail" size={15} /> {SITE.email}
+          </a>
+        </div>
+      </div>
+    </div>
     <header className={`d2-header${open ? " open" : ""}`}>
       <div className="d2-wrap d2-head-row">
         <Logo />
@@ -40,5 +54,6 @@ export function Header() {
         </div>
       </div>
     </header>
+    </>
   );
 }

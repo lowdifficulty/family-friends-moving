@@ -3,9 +3,27 @@ import type { IconName } from "@/components/Icon";
 
 export const HERO = {
   name: "Dr. David Bokovoy",
-  role: ["CEO & Founder", "soulutions.live"],
-  tagline: "Bringing together scholarship, compassion, and a vision for human flourishing.",
-  image: { src: "/images/hero-podium.webp", width: 1200, height: 976, alt: "Dr. David Bokovoy speaking at a podium in academic robes" },
+  kicker: "Spiritual guidance with Dr. David Bokovoy",
+  title: "Explore life\u2019s deepest questions with a guide by your side",
+  lead: "Bringing together scholarship, compassion, and a vision for human flourishing. Start with a free, unhurried conversation about what\u2019s on your heart.",
+  chips: ["Free first conversation", "Every tradition, and none", "Day & weekend retreats"],
+  image: { src: "/images/bokovoy-hero.webp", width: 1920, height: 1280, alt: "Dr. David Bokovoy smiling warmly in a sunlit study, welcoming you to sit and talk" },
+};
+
+export const PORTRAIT = { src: "/images/bokovoy-portrait.webp", width: 1024, height: 1536, alt: "Dr. David Bokovoy smiling on a mountain trail at golden hour" };
+
+/** What brings people to a spiritual guide. Each card opens the free-conversation flow. */
+export const SEEKING = {
+  kicker: "You don\u2019t have to walk alone",
+  title: "What brings people here",
+  text: "Whatever you\u2019re carrying, there\u2019s room for it here. People come to Dr. Bokovoy when they\u2019re ready to explore life\u2019s deepest questions.",
+  items: [
+    { icon: "compass", title: "Searching for meaning", text: "Asking what your life is for, and what truly matters to you now." },
+    { icon: "book", title: "Faith in transition", text: "Questioning, deepening or rebuilding your beliefs, without judgement." },
+    { icon: "heart", title: "Grief and loss", text: "Finding steadiness and hope after loss, change or disappointment." },
+    { icon: "leaf", title: "Feeling disconnected", text: "Reconnecting with yourself, with others and with something greater." },
+    { icon: "sun", title: "A new season of life", text: "Moving through change with clarity, resilience and new possibilities." },
+  ] satisfies { icon: IconName; title: string; text: string }[],
 };
 
 export const MISSION = {
@@ -25,10 +43,11 @@ export const QUOTE = {
 };
 
 export const RETREATS = {
+  kicker: "Day & weekend retreats",
   title: ["Day & Weekend", "Retreats"],
   tagline: "Step away. Reflect. Reconnect.",
   text: "Explore what truly matters in a supportive and inspiring mountain setting.",
-  image: { src: "/images/retreat-hiker.webp", width: 1100, height: 1004, alt: "A man with a backpack looking up at mountain peaks" },
+  image: { src: "/images/retreat-circle.webp", width: 1536, height: 1024, alt: "A small retreat group talking over tea in a warm mountain lodge" },
 };
 
 export const CARDS = [
@@ -93,6 +112,7 @@ export const FAQ = [
 ];
 
 export const JOIN = {
-  title: "Join the Journey",
+  kicker: "Join the journey",
+  title: "You don\u2019t have to find the answers alone",
   text: "Whether you're seeking a retreat, a book, or deeper understanding, soulutions.live is here to support you.",
 };

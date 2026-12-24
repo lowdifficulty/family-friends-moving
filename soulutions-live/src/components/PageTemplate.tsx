@@ -34,14 +34,11 @@ export function Rich({ text }: { text: string }) {
 
 export function PageHero({ kicker, title, intro, image, children }: Pick<PageContent, "kicker" | "title" | "intro" | "image"> & { children?: ReactNode }) {
   return (
-    <section className="page-hero gold-edge">
+    <section className="page-hero">
       <div className={`d2-wrap${image ? " page-hero-grid" : ""}`}>
         <div>
           <span className="d2-kicker">{kicker}</span>
           <h1>{title}</h1>
-          <div className="ornament ornament-left" aria-hidden="true">
-            <Icon name="lotus" size={22} />
-          </div>
           <p className="d2-tagline">{intro}</p>
           {children}
         </div>

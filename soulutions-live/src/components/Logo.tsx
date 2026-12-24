@@ -1,15 +1,17 @@
-import Image from "next/image";
 import Link from "next/link";
 import { SITE } from "@/lib/site";
+import { Icon } from "./Icon";
 
-/** Round emblem (cropped from the mockup until the client sends a vector logo) with the wordmark. */
-export function Logo() {
+/** Wordmark in Design 2's style. Swap in the client's vector logo when it arrives. */
+export function Logo({ light = false }: { light?: boolean }) {
   return (
-    <Link href="/" className="brand" aria-label={`${SITE.name} home`}>
-      <Image src="/images/emblem.webp" alt="" width={64} height={64} priority />
+    <Link href="/" className={`brand${light ? " brand-light" : ""}`} aria-label={`${SITE.name} home`}>
+      <span className="brand-mark" aria-hidden="true">
+        <Icon name="lotus" size={24} />
+      </span>
       <span>
         <span className="brand-word">{SITE.name}</span>
-        <span className="brand-tag">{SITE.tagline}</span>
+        <span className="brand-tag">Spiritual guidance &amp; retreats</span>
       </span>
     </Link>
   );

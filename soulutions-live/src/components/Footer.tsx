@@ -10,7 +10,7 @@ export function Footer() {
       <div className="d2-wrap">
         <div className="d2-foot-grid">
           <div className="d2-foot-brand">
-            <Logo />
+            <Logo light />
             <p>Bringing together scholarship, compassion, and a vision for human flourishing.</p>
             <ConnectButton flow="community" className="d2-btn d2-btn-ghost">
               Join Our Community <Icon name="arrow" size={18} />
