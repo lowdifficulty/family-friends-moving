@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { PageHero } from "@/components/PageTemplate";
 
-export const metadata = { title: "Thank you | soulutions.live", robots: { index: false, follow: false } };
+export const metadata = { title: "Thank you", robots: { index: false, follow: false } };
 
 export default function Page() {
   return (

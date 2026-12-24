@@ -2,7 +2,7 @@ import Link from "next/link";
 import { PageHero } from "@/components/PageTemplate";
 import { SITE } from "@/lib/site";
 
-export const metadata = { title: "Message not sent | soulutions.live", robots: { index: false, follow: false } };
+export const metadata = { title: "Message not sent", robots: { index: false, follow: false } };
 
 export default function Page() {
   return (
