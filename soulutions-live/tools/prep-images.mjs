@@ -10,7 +10,7 @@ const out = (name) => `${root}public/images/${name}`;
 // [file, left, top, width, height, output width]
 const CROPS = [
   ["emblem.webp", 47, 18, 86, 80, 240],
-  ["hero-podium.webp", 0, 102, 472, 388, 1200],
+  ["hero-podium.webp", 0, 106, 472, 384, 1200],
   ["retreat-hiker.webp", 797, 102, 425, 388, 1100],
   ["day-retreat.webp", 801, 599, 231, 150, 800],
   ["weekend-lodge.webp", 1049, 599, 223, 150, 800],

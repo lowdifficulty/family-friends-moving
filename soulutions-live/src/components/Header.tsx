@@ -35,7 +35,7 @@ export function Header() {
           </ConnectButton>
           <button type="button" className="d2-menu-btn" aria-expanded={open} aria-controls="site-nav" onClick={() => setOpen((o) => !o)} data-menu>
             <Icon name={open ? "close" : "menu"} size={20} />
-            Menu
+            <span className="menu-label">Menu</span>
           </button>
         </div>
       </div>
