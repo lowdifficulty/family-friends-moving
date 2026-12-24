@@ -1,6 +1,7 @@
 "use client";
 import { useState, type FormEvent } from "react";
 import { browserStorage, loadAttribution } from "@/lib/attribution";
+import { HONEYPOT, SEND_FAILED } from "@/lib/contact";
 import { trackEvent } from "./Gtm";
 
 type Status = { kind: "idle" } | { kind: "sending" } | { kind: "sent" } | { kind: "error"; message: string };
@@ -21,17 +22,19 @@ export function ContactForm() {
         body: JSON.stringify({ ...data, message: `Contact form: ${data.message ?? ""}`.trim(), sourcePath: location.pathname, attribution: loadAttribution(browserStorage(), new Date()) }),
       });
       const body = (await res.json().catch(() => ({}))) as { error?: string };
-      if (!res.ok) throw new Error(body.error || "We couldn't send your message. Please try again, or email us.");
-      trackEvent("lead_intro_request");
+      if (!res.ok) throw new Error(body.error || SEND_FAILED);
+      trackEvent("lead_contact_message");
       form.reset();
       setStatus({ kind: "sent" });
     } catch (err) {
-      setStatus({ kind: "error", message: err instanceof Error ? err.message : "We couldn't send your message. Please try again, or email us." });
+      setStatus({ kind: "error", message: err instanceof Error ? err.message : SEND_FAILED });
     }
   }
 
+  // Without JavaScript the browser posts the form itself; the route then redirects to a thank-you page.
   return (
-    <form className="form-card" onSubmit={onSubmit}>
+    <form className="form-card" method="post" action="/api/contact" onSubmit={onSubmit}>
+      <input type="hidden" name="sourcePath" value="/contact" />
       <h2>Send a message</h2>
       <div className="row2">
         <div className="field">
@@ -52,8 +55,8 @@ export function ContactForm() {
         <textarea id="cf-message" name="message" rows={5} required />
       </div>
       <div className="hp" aria-hidden="true">
-        <label htmlFor="cf-company">Company</label>
-        <input id="cf-company" name="company" tabIndex={-1} autoComplete="off" />
+        <label htmlFor="cf-hp">Leave this empty</label>
+        <input id="cf-hp" name={HONEYPOT} tabIndex={-1} autoComplete="new-password" />
       </div>
       <button type="submit" className="d2-btn" disabled={status.kind === "sending"}>
         {status.kind === "sending" ? "Sending…" : "Send message"}

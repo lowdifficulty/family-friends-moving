@@ -8,8 +8,12 @@ describe("parseContact", () => {
     expect(parseContact(valid)).toEqual({ name: "Ana Lopez", email: "ana@example.com", phone: "(555) 123-4567", message: "Hello there", sourcePath: "/retreats" });
   });
 
-  it("drops a bot that filled in the hidden company field", () => {
-    expect(parseContact({ ...valid, company: "x" })).toBeNull();
+  it("drops a bot that filled in the hidden hp_extra field", () => {
+    expect(parseContact({ ...valid, hp_extra: "x" })).toBeNull();
+  });
+
+  it("keeps a real person whose browser autofilled a company", () => {
+    expect(parseContact({ ...valid, company: "Acme Inc" })?.email).toBe("ana@example.com");
   });
 
   it("rejects a bad email", () => {

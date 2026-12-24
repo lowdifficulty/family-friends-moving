@@ -30,7 +30,7 @@ Create the `soulutions-live` sub-account in RX Center and allow the site's domai
 ## Ad tracking
 
 `AttributionCapture` keeps the latest ad click (utm tags, gclid, gbraid, wbraid, fbclid) for 30 days and
-every form sends it to RX Center. Successful forms push `lead_intro_request`, `lead_retreat_request` or
+every form sends it to RX Center. Successful forms push `lead_intro_request`, `lead_retreat_request`, `lead_contact_message` or
 `lead_community_join` to the dataLayer (no personal data). Set up the Meta Pixel and Google Ads conversion
 tags inside Tag Manager on those events.
 

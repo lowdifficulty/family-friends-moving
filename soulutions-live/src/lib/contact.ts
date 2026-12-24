@@ -1,5 +1,12 @@
 /** Checks a form submission before it goes to RX Center. Pure, so it is unit tested. */
 import { ATTRIBUTION_KEYS, cleanValue, type Attribution } from "./attribution";
+import { SITE } from "./site";
+
+/** Shown when the CRM is down or rejects a lead. */
+export const SEND_FAILED = `We couldn't send your message. Please try again, or email us at ${SITE.email}.`;
+
+/** The hidden bot-trap field. Named so browser autofill leaves it alone. */
+export const HONEYPOT = "hp_extra";
 
 export type ContactInput = {
   name: string;
@@ -40,7 +47,7 @@ function attributionOf(raw: unknown): Attribution | undefined {
 /** Returns null for a bot (the hidden field was filled in). */
 export function parseContact(raw: unknown): ContactInput | null {
   const o = (raw ?? {}) as Record<string, unknown>;
-  if (line(o.company, 200)) return null;
+  if (line(o[HONEYPOT], 200)) return null;
   const email = line(o.email, 120).toLowerCase();
   const message = typeof o.message === "string" ? o.message.trim().slice(0, 2000) : "";
   const phone = line(o.phone, 30);

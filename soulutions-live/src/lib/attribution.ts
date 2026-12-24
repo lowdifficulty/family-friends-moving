@@ -62,6 +62,21 @@ export function saveAttribution(a: Attribution, storage: Storage | null): void {
   }
 }
 
+/** First-party cookie set by middleware on ad landings; Safari keeps it 30 days, unlike localStorage. */
+export const ATTRIBUTION_COOKIE = "sl_attr";
+
+/** The click in the cookie value, if it is under 30 days old. */
+export function attributionFromCookie(value: string | undefined, now: Date): Attribution | undefined {
+  if (!value) return undefined;
+  let decoded: string;
+  try {
+    decoded = decodeURIComponent(value);
+  } catch {
+    return undefined;
+  }
+  return loadAttribution({ getItem: () => decoded } as unknown as Storage, now);
+}
+
 /** The stored click if it is under 30 days old. */
 export function loadAttribution(storage: Storage | null, now: Date): Attribution | undefined {
   try {

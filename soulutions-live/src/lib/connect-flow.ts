@@ -117,3 +117,29 @@ export function summarize(flow: FlowId, answers: Record<string, string>): string
   const note = (answers.note ?? "").trim();
   return note ? `${head}\n\n${note}` : head;
 }
+
+export type ContactFields = { name: string; email: string; phone: string; note: string };
+
+/** Whether a flow's contact step shows the phone and note fields. */
+export const showsPhone = (flow: FlowId) => flow !== "community";
+export const showsNote = (flow: FlowId) => flow === "talk";
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+/** The contact step's error, checking only the fields this flow shows ("" when fine). */
+export function contactError(flow: FlowId, c: ContactFields): string {
+  if (!c.name.trim()) return "Please enter your name.";
+  if (!EMAIL_RE.test(c.email.trim())) return "Please enter a valid email address.";
+  if (showsPhone(flow) && c.phone && c.phone.replace(/\D/g, "").length < 10) return "Please enter a 10-digit phone number, or leave it blank.";
+  return "";
+}
+
+/** What the pop-up sends: details typed in another flow are left out. */
+export function contactPayload(flow: FlowId, c: ContactFields, answers: Record<string, string>) {
+  return {
+    name: c.name,
+    email: c.email,
+    phone: showsPhone(flow) ? c.phone : "",
+    message: summarize(flow, { ...answers, note: showsNote(flow) ? c.note : "" }),
+  };
+}

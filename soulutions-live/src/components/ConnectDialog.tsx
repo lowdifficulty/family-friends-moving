@@ -2,7 +2,8 @@
 
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import { browserStorage, loadAttribution } from "@/lib/attribution";
-import { FLOWS, labelFor, summarize, type FlowId } from "@/lib/connect-flow";
+import { FLOWS, contactError, contactPayload, labelFor, showsNote, showsPhone, type FlowId } from "@/lib/connect-flow";
+import { HONEYPOT, SEND_FAILED } from "@/lib/contact";
 import { trackEvent } from "./Gtm";
 import { Icon, type IconName } from "./Icon";
 
@@ -15,7 +16,6 @@ import { Icon, type IconName } from "./Icon";
 type View = "menu" | "flow" | "done";
 type Contact = { name: string; email: string; phone: string; note: string; company: string };
 const EMPTY: Contact = { name: "", email: "", phone: "", note: "", company: "" };
-const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 const MENU: { id: FlowId; icon: IconName }[] = [
   { id: "talk", icon: "chat" },
@@ -84,9 +84,8 @@ export function ConnectDialog() {
       return;
     }
     if (current.kind === "contact") {
-      if (!contact.name.trim()) return setError("Please enter your name.");
-      if (!EMAIL.test(contact.email.trim())) return setError("Please enter a valid email address.");
-      if (contact.phone && contact.phone.replace(/\D/g, "").length < 10) return setError("Please enter a 10-digit phone number, or leave it blank.");
+      const problem = contactError(flow, contact);
+      if (problem) return setError(problem);
     }
     if (step < steps.length - 1) setStep(step + 1);
     else void send();
@@ -106,22 +105,19 @@ export function ConnectDialog() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          name: contact.name,
-          email: contact.email,
-          phone: contact.phone,
-          message: summarize(flow, { ...answers, note: contact.note }),
+          ...contactPayload(flow, contact, answers),
           sourcePath: location.pathname,
           attribution: loadAttribution(browserStorage(), new Date()),
-          company: contact.company,
+          [HONEYPOT]: contact.company,
         }),
       });
       const data = (await res.json().catch(() => ({}))) as { error?: string };
-      if (!res.ok) throw new Error(data.error || "We couldn't send your message. Please try again, or email us.");
+      if (!res.ok) throw new Error(data.error || SEND_FAILED);
       trackEvent(FLOWS[flow].event);
       setContact(EMPTY);
       setView("done");
     } catch (err) {
-      setError(err instanceof Error ? err.message : "We couldn't send your message. Please try again, or email us.");
+      setError(err instanceof Error ? err.message : SEND_FAILED);
     } finally {
       setSending(false);
     }
@@ -240,16 +236,16 @@ export function ConnectDialog() {
                 <div style={{ marginTop: 14 }}>
                   {field("name", "Your name", "text", "name", true)}
                   {field("email", "Email", "email", "email", true)}
-                  {flow !== "community" ? field("phone", "Phone", "tel", "tel") : null}
-                  {flow === "talk" ? (
+                  {showsPhone(flow) ? field("phone", "Phone", "tel", "tel") : null}
+                  {showsNote(flow) ? (
                     <div className="field">
                       <label htmlFor="cd-note">Anything you&apos;d like Dr. Bokovoy to know? (optional)</label>
                       <textarea id="cd-note" rows={3} value={contact.note} onChange={(e) => setContact({ ...contact, note: e.target.value })} />
                     </div>
                   ) : null}
                   <div className="hp" aria-hidden="true">
-                    <label htmlFor="cd-company">Company</label>
-                    <input id="cd-company" tabIndex={-1} autoComplete="off" value={contact.company} onChange={(e) => setContact({ ...contact, company: e.target.value })} />
+                    <label htmlFor="cd-hp">Leave this empty</label>
+                    <input id="cd-hp" name={HONEYPOT} tabIndex={-1} autoComplete="new-password" value={contact.company} onChange={(e) => setContact({ ...contact, company: e.target.value })} />
                   </div>
                 </div>
               ) : null}
